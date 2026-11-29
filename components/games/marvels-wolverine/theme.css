@@ -1,0 +1,364 @@
+/* Marvel's Wolverine — feral night & adamantium. Scoped under .wlv.
+   Brief: near-black ground, claw steel, worn leather, berserker red accent,
+   classic yellow sparingly, BC pine for the Canada act. Heavy condensed
+   display over a plain grotesk; three claw slashes are the meter. */
+
+.wlv {
+  --night: #0e0f12;
+  --panel: #15171c;
+  --panel-2: #1a1d23;
+  --steel: #a9b1b8;
+  --steel-dim: #5d646c;
+  --leather: #6b4a2f;
+  --rage: #b3261e;
+  --rage-bright: #e03a30;
+  --yellow: #e8b21a;
+  --pine: #2f4a3a;
+  --text: #e8e6e1;
+  --text-2: #a7a49d;
+  --text-3: #6e6c66;
+  --line: #262a31;
+  --line-soft: #1e2127;
+
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 500px at 85% -8%, rgba(179, 38, 30, 0.1), transparent 60%),
+    radial-gradient(700px 400px at 0% 30%, rgba(47, 74, 58, 0.14), transparent 60%),
+    var(--night);
+  color: var(--text);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wlv .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 110px; }
+
+.wlv .disp {
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wlv h1, .wlv h2, .wlv h3, .wlv p { margin: 0; }
+.wlv .num { font-variant-numeric: tabular-nums; }
+
+.wlv .kicker {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.wlv .kicker a { color: var(--steel); text-decoration: none; }
+.wlv .kicker a:hover { color: var(--rage-bright); }
+
+/* ---------- header ---------- */
+.wlv header {
+  padding: 56px 0 30px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wlv .marvels {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  font-size: clamp(13px, 2vw, 16px);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--rage-bright);
+  display: block;
+  margin-top: 16px;
+}
+.wlv h1 .big {
+  display: block;
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  font-size: clamp(44px, 8vw, 78px);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--steel);
+  text-shadow: 0 2px 0 #000, 0 0 24px rgba(169, 177, 184, 0.12);
+}
+.wlv .plat-line { margin-top: 12px; color: var(--text-2); font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wlv .meta-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; color: var(--text-3); font-size: 12.5px; align-items: center; }
+.wlv .meta-row b { color: var(--text); font-weight: 600; }
+
+/* ---------- claw meter ---------- */
+.wlv .claw-col { text-align: center; min-width: 220px; }
+.wlv .claws { display: flex; gap: 10px; justify-content: center; height: 92px; }
+.wlv .claw {
+  width: 30px;
+  height: 100%;
+  transform: skewX(-16deg);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px 3px 10px 10px;
+}
+.wlv .claw i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  background: linear-gradient(180deg, #d7dde2, var(--steel) 60%, #7a828a);
+  box-shadow: 0 0 10px rgba(169, 177, 184, 0.35);
+}
+.wlv.plat .claw i, .wlv .claws.rage .claw i {
+  background: linear-gradient(180deg, var(--rage-bright), var(--rage));
+  box-shadow: 0 0 14px rgba(224, 58, 48, 0.55);
+}
+.wlv .claw-col .lbl {
+  margin-top: 9px;
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.wlv .claw-col .lbl b { color: var(--steel); }
+.wlv .claw-col .lbl .tier { color: var(--rage-bright); }
+
+/* ---------- sections ---------- */
+.wlv section { margin-top: 48px; }
+.wlv .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.wlv .sec-head .ord {
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--night);
+  background: var(--steel);
+  padding: 1px 9px;
+  transform: skewX(-10deg);
+}
+.wlv .sec-head h2 .disp { font-size: clamp(20px, 3vw, 27px); color: var(--text); }
+.wlv .sec-sum { color: var(--text-2); font-size: 14px; margin-bottom: 18px; max-width: 76ch; }
+
+.wlv .panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.wlv .panel + .panel { margin-top: 12px; }
+
+/* ---------- acts & mission spine ---------- */
+.wlv .act { margin-top: 20px; border-left: 3px solid var(--steel-dim); padding-left: 16px; }
+.wlv .act.canada { border-left-color: var(--pine); }
+.wlv .act.japan { border-left-color: var(--rage); }
+.wlv .act.madripoor { border-left-color: var(--leather); }
+.wlv .act-name {
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+.wlv .mission { margin-bottom: 14px; }
+.wlv .m-name {
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.wlv .m-name .where { color: var(--text-3); font-weight: 400; letter-spacing: 0.06em; font-size: 12px; }
+.wlv .m-tip {
+  font-size: 13px;
+  color: var(--yellow);
+  opacity: 0.85;
+  margin: 3px 0 2px;
+}
+.wlv .m-body { margin-top: 4px; }
+
+/* ---------- checkboxes: claw scratch ---------- */
+.wlv input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  cursor: pointer;
+  border: 1.5px solid var(--steel-dim);
+  border-radius: 3px;
+  background: var(--night);
+  position: relative;
+  margin: 2px 0 0;
+}
+.wlv input[type="checkbox"]:hover { border-color: var(--steel); }
+.wlv input[type="checkbox"]:checked { border-color: var(--rage); background: #1a0f0e; }
+.wlv input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -2px;
+  width: 3px;
+  height: 18px;
+  background: var(--rage-bright);
+  transform: rotate(38deg);
+  border-radius: 2px;
+  box-shadow: -4px 1px 0 -1px rgba(224, 58, 48, 0.55), 4px -1px 0 -1px rgba(224, 58, 48, 0.55);
+}
+.wlv input[type="checkbox"]:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* ---------- trophy rows ---------- */
+.wlv .trow { display: flex; gap: 11px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line-soft); }
+.wlv .trow:first-child { border-top: 0; }
+.wlv .trow .body { flex: 1; min-width: 0; }
+.wlv .tname {
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.wlv .trow.done .tname { color: var(--yellow); }
+.wlv .trow.done .tdesc, .wlv .trow.done .tnote { opacity: 0.5; }
+.wlv .tdesc { color: var(--text-2); font-size: 13.5px; }
+.wlv .tnote { margin-top: 5px; font-size: 13px; color: var(--text-3); border-left: 2px solid var(--line); padding-left: 10px; }
+.wlv .tnote strong { color: var(--text-2); }
+.wlv .tnote p + p { margin-top: 5px; }
+.wlv .thead-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.wlv .thead-line .spacer { flex: 1; }
+
+.wlv .badge {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.wlv .badge.met { border-color: var(--yellow); color: var(--yellow); background: rgba(232, 178, 26, 0.08); }
+
+/* ---------- steps ---------- */
+.wlv .steps { margin-top: 7px; display: flex; flex-direction: column; gap: 5px; }
+.wlv .step { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--text-2); cursor: pointer; }
+.wlv .step input[type="checkbox"] { width: 14px; height: 14px; margin-top: 2px; }
+.wlv .step input[type="checkbox"]:checked::after { left: 5px; top: -2px; height: 15px; width: 2.5px; box-shadow: none; }
+.wlv .step.done span { opacity: 0.45; text-decoration: line-through; }
+
+/* ---------- counters / grind bars ---------- */
+.wlv .counter { display: inline-flex; align-items: center; gap: 7px; }
+.wlv .count-input {
+  width: 60px;
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  text-align: right;
+  color: var(--text);
+  background: var(--night);
+  border: 1.5px solid var(--steel-dim);
+  border-radius: 3px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.wlv .count-input:focus-visible { outline: 2px solid var(--yellow); }
+.wlv .count-input::-webkit-outer-spin-button,
+.wlv .count-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.wlv .count-input { appearance: textfield; -moz-appearance: textfield; }
+.wlv .count-total { font-family: Oswald, sans-serif; font-size: 13px; color: var(--text-3); }
+.wlv .count-total.full { color: var(--yellow); }
+.wlv .plus {
+  font-family: Oswald, sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--night);
+  background: var(--steel);
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.wlv .plus:hover { background: var(--rage-bright); color: #fff; }
+.wlv .cbar { height: 6px; background: var(--night); border: 1px solid var(--line); border-radius: 4px; margin-top: 8px; position: relative; overflow: hidden; }
+.wlv .cbar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #7a2420, var(--rage-bright));
+  display: block;
+}
+.wlv .cbar.full i { background: linear-gradient(90deg, var(--yellow), #f3cd5e); }
+
+/* ---------- collectible grid ---------- */
+.wlv .cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.wlv .ccard { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 15px 16px; }
+.wlv .ccard .cnum {
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--steel);
+}
+.wlv .ccard .cnum b { color: var(--rage-bright); font-weight: 700; }
+.wlv .ccard.full .cnum b { color: var(--yellow); }
+.wlv .ccard .clbl {
+  font-family: Oswald, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+.wlv .total-bar { margin-top: 14px; }
+.wlv .total-bar .lbl { font-family: Oswald, sans-serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); display: flex; justify-content: space-between; }
+
+/* ---------- gate callout ---------- */
+.wlv .gate {
+  margin-top: 44px;
+  border: 1.5px solid var(--yellow);
+  background: linear-gradient(180deg, rgba(232, 178, 26, 0.1), rgba(232, 178, 26, 0.02));
+  border-radius: 6px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.wlv .gate .mark {
+  font-family: Oswald, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--yellow);
+  line-height: 1;
+}
+.wlv .gate p { font-size: 14px; color: var(--text-2); }
+.wlv .gate b { color: var(--yellow); }
+
+/* ---------- platinum ---------- */
+.wlv .plat-card {
+  margin-top: 44px;
+  border: 1.5px solid var(--rage);
+  background: linear-gradient(180deg, rgba(179, 38, 30, 0.14), rgba(179, 38, 30, 0.03));
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.wlv .plat-card .tname { font-size: 19px; letter-spacing: 0.12em; }
+.wlv .plat-card.ready { box-shadow: 0 0 28px rgba(224, 58, 48, 0.35); }
+
+.wlv footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  .wlv header { padding-top: 40px; }
+  .wlv .claw-col { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wlv * { animation: none !important; transition: none !important; }
+}

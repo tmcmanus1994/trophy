@@ -10,6 +10,7 @@ import CyberpunkGuide from "./cyberpunk-2077/Guide";
 import WukongGuide from "./black-myth-wukong/Guide";
 import NarutoGuide from "./naruto-x-boruto-storm-connections/Guide";
 import OnimushaGuide from "./onimusha-way-of-the-sword/Guide";
+import WolverineGuide from "./marvels-wolverine/Guide";
 
 /**
  * slug -> custom guide component. A game with no entry here still renders
@@ -26,6 +27,7 @@ export const guides: Record<string, ComponentType<GuideProps>> = {
   "black-myth-wukong": WukongGuide,
   "naruto-x-boruto-storm-connections": NarutoGuide,
   "onimusha-way-of-the-sword": OnimushaGuide,
+  "marvels-wolverine": WolverineGuide,
 };
 
 export const getGuide = (slug: string): ComponentType<GuideProps> =>
