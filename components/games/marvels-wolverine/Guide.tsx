@@ -185,8 +185,9 @@ export default function WolverineGuide({ game }: GuideProps) {
 
   const byId = new Map(game.trophies.map((t) => [t.id, t]));
   const t = (id: string) => byId.get(id) as Trophy;
-  const stepText = (trophy: string, step: string) =>
-    t(trophy).steps?.find((s) => s.id === step)?.text ?? "";
+  const stepOf = (trophy: string, step: string) =>
+    t(trophy).steps?.find((s) => s.id === step);
+  const stepText = (trophy: string, step: string) => stepOf(trophy, step)?.text ?? "";
   const itemId = (it: RouteItem) => `${it.trophy}::${it.step}`;
 
   const found = (trophy: keyof typeof FOUND_BEFORE_ROUTE) =>
@@ -349,6 +350,21 @@ export default function WolverineGuide({ game }: GuideProps) {
                             >
                               {itemText(it.kind, stepText(it.trophy, it.step))}
                             </ReactMarkdown>
+                            {(stepOf(it.trophy, it.step)?.links ?? []).length > 0 && (
+                              <span className="ilinks">
+                                {stepOf(it.trophy, it.step)!.links!.map((l) => (
+                                  <a
+                                    key={l.url + l.label}
+                                    href={l.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={/youtu\.?be/.test(l.url) ? "vid" : undefined}
+                                  >
+                                    {l.label}
+                                  </a>
+                                ))}
+                              </span>
+                            )}
                           </span>
                         </label>
                       );

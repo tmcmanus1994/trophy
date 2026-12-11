@@ -8,6 +8,7 @@ export interface TrophyStep {
   tags?: string[];
   group?: string;
   target?: number;
+  links?: { label: string; url: string }[];
 }
 
 export interface StepGroup {

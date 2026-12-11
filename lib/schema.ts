@@ -16,6 +16,15 @@ const stepSchema = z.object({
   tags: z.array(z.string().min(1)).optional(),
   group: idSchema.optional(),      // references the trophy's stepGroups
   target: z.number().int().positive().optional(), // numeric counter goal
+  // Where to look: guide page sections or video timestamps for this step.
+  links: z
+    .array(
+      z.object({
+        label: z.string().min(1),
+        url: z.string().url().startsWith("https://"),
+      })
+    )
+    .optional(),
 });
 
 const stepGroupSchema = z.object({
