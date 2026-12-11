@@ -47,6 +47,9 @@ export function useProgress(gameSlug: string, trophies: Trophy[] = []) {
   const [syncState, setSyncState] = useState<SyncState>(
     supabase ? "syncing" : "local"
   );
+  /* True once this device's cached progress is in state; seeds must wait
+     for it or they compare against an empty map and clobber saved values. */
+  const [hydrated, setHydrated] = useState(false);
   const progressRef = useRef(progress);
   progressRef.current = progress;
 
@@ -115,6 +118,7 @@ export function useProgress(gameSlug: string, trophies: Trophy[] = []) {
   useEffect(() => {
     const local = readJSON<ProgressMap>(cacheKey(gameSlug), {});
     setProgress(local);
+    setHydrated(true);
 
     if (!supabase) return;
 
@@ -271,17 +275,42 @@ export function useProgress(gameSlug: string, trophies: Trophy[] = []) {
   /** Additive mark-as-done for seed/sync-style writes: never un-marks,
       skips entries already done, and stays out of the undo history. */
   const markDone = useCallback(
-    (itemId: string, itemType: string = itemId.includes("::") ? "step" : "trophy") => {
+    (
+      itemId: string,
+      itemType: string = itemId.includes("::") ? "step" : "trophy",
+      source: ProgressEntry["source"] = "manual"
+    ) => {
       if (progressRef.current[itemId]?.done) return;
       const now = new Date().toISOString();
       const entry: ProgressEntry = {
         done: true,
         done_at: now,
         updated_at: now,
-        source: "manual",
+        source,
       };
       applyLocal({ [itemId]: entry });
       void pushEntry(itemId, itemType, entry);
+    },
+    [applyLocal, pushEntry]
+  );
+
+  /** Additive counter seed: only ever raises a value, never lowers one the
+      user already entered, and stays out of the undo history. */
+  const raiseValue = useCallback(
+    (itemId: string, value: number, source: ProgressEntry["source"] = "manual") => {
+      const prev = progressRef.current[itemId];
+      const next = Math.max(0, Math.floor(value));
+      if ((prev?.value ?? 0) >= next) return;
+      const now = new Date().toISOString();
+      const entry: ProgressEntry = {
+        done: prev?.done ?? false,
+        done_at: prev?.done_at ?? null,
+        updated_at: now,
+        source,
+        value: next,
+      };
+      applyLocal({ [itemId]: entry });
+      void pushEntry(itemId, itemId.includes("::") ? "step" : "trophy", entry);
     },
     [applyLocal, pushEntry]
   );
@@ -352,6 +381,10 @@ export function useProgress(gameSlug: string, trophies: Trophy[] = []) {
     return max || null;
   }, [progress]);
 
+  /** Safe moment for one-time additive seeds: local cache loaded and, when
+      Supabase is configured, the remote reconcile finished. */
+  const seedReady = hydrated && (syncState === "synced" || syncState === "local");
+
   const completion: Completion = useMemo(() => {
     const byType = Object.fromEntries(
       TYPES.map((t) => [t, { earned: 0, total: 0 }])
@@ -373,5 +406,5 @@ export function useProgress(gameSlug: string, trophies: Trophy[] = []) {
     };
   }, [trophies, progress]);
 
-  return { isDone, toggle, markDone, getValue, setValue, undo, completion, syncState, lastUpdated };
+  return { isDone, toggle, markDone, raiseValue, getValue, setValue, undo, completion, syncState, seedReady, lastUpdated };
 }

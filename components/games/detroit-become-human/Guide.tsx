@@ -74,7 +74,7 @@ function Row({
 }
 
 export default function DetroitGuide({ game }: GuideProps) {
-  const { isDone, toggle, markDone, completion, syncState } = useProgress(
+  const { isDone, toggle, markDone, completion, syncState, seedReady } = useProgress(
     game.slug,
     game.trophies
   );
@@ -89,10 +89,10 @@ export default function DetroitGuide({ game }: GuideProps) {
   const seededRef = useRef(false);
   useEffect(() => {
     if (seededRef.current) return;
-    if (syncState !== "synced" && syncState !== "local") return;
+    if (!seedReady) return;
     seededRef.current = true;
     for (const id of SEED_DONE_IDS) markDone(pid(id), "step");
-  }, [syncState, markDone]);
+  }, [seedReady, markDone]);
 
   /* A trophy counts as cleared once it's actually marked earned OR every
      plan row gating it is checked (the platinum follows the other five). */

@@ -160,19 +160,19 @@ function Counter({
 }
 
 export default function NarutoGuide({ game }: GuideProps) {
-  const { isDone, toggle, markDone, getValue, setValue, completion, syncState } =
+  const { isDone, toggle, markDone, getValue, setValue, completion, syncState, seedReady } =
     useProgress(game.slug, game.trophies);
 
   /* One-time additive seed of the 37 already-earned trophies. */
   const seededRef = useRef(false);
   useEffect(() => {
     if (seededRef.current) return;
-    if (syncState !== "synced" && syncState !== "local") return;
+    if (!seedReady) return;
     seededRef.current = true;
     for (const t of game.trophies) {
       if (!REMAINING.has(t.id)) markDone(t.id, "trophy");
     }
-  }, [syncState, markDone, game.trophies]);
+  }, [seedReady, markDone, game.trophies]);
 
   const byId = new Map(game.trophies.map((t) => [t.id, t]));
   const t = (id: string) => byId.get(id) as Trophy;

@@ -1,7 +1,7 @@
 "use client";
 
 import "./theme.css";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import { useProgress } from "@/lib/useProgress";
@@ -9,68 +9,97 @@ import type { GuideProps, Trophy } from "@/lib/types";
 import { TrophyIcon } from "@/components/trophy/TrophyIcon";
 import { SyncIndicator } from "@/components/trophy/SyncIndicator";
 
-/* Mission spine, in play order — including the two swaps the trophy list
-   shows out of order (Monster In Me before Struck Dead; Put Him Down
-   before A Previous Life). */
-interface MissionRow {
-  name: string;
-  where?: string;
-  tip?: string;
-  trophies: string[];
+/* The 9 still in play after the story (PSNProfiles, Dec 10 2026). Every
+   other trophy was earned and is seeded additively on first load. */
+const REMAINING = new Set([
+  "im-the-best-there-is",
+  "crate-collector",
+  "full-barrel",
+  "pathways-of-the-mind",
+  "repressed-memories",
+  "adamantium-armory",
+  "secondary-mutations",
+  "ultimate-predator",
+  "cut-just-as-deep",
+]);
+
+/* Manual counters seeded to the Dec 10 values; raiseValue never lowers a
+   number already entered. */
+const COUNTER_SEED: Record<string, number> = {
+  "ultimate-predator": 34,
+  "adamantium-armory": 17,
+  "secondary-mutations": 6,
+  "cut-just-as-deep": 37,
+};
+
+/* Crates, whisky and doors are counted from the route: base found before
+   the route, plus each ticked item (crate steps carry how many they hold). */
+const FOUND_BEFORE_ROUTE = {
+  "crate-collector": 45,
+  "full-barrel": 7,
+  "pathways-of-the-mind": 13,
+} as const;
+
+type Kind = "crate" | "whisky" | "door";
+interface RouteItem {
+  kind: Kind;
+  trophy: keyof typeof FOUND_BEFORE_ROUTE;
+  step: string;
+  n: number;
 }
-const ACTS: Array<{ id: string; label: string; missions: MissionRow[] }> = [
+interface Stop {
+  name: string;
+  exit: string;
+  call?: string;
+  items: RouteItem[];
+}
+
+const crate = (step: string, n: number): RouteItem => ({ kind: "crate", trophy: "crate-collector", step, n });
+const whisky = (step: string): RouteItem => ({ kind: "whisky", trophy: "full-barrel", step, n: 1 });
+const door = (step: string): RouteItem => ({ kind: "door", trophy: "pathways-of-the-mind", step, n: 1 });
+
+const ROUTE: Stop[] = [
+  { name: "Raise Some Hell", exit: "the bottle, right after the Nightmare Door", items: [whisky("s1")] },
+  { name: "Knock Knock", exit: "the bottle", items: [crate("s1", 1), whisky("s2")] },
+  { name: "Mutant Detected", exit: "the bottle", items: [whisky("s3")] },
+  { name: "One Last Mission", exit: "pier crate", items: [whisky("s4"), crate("s2", 2)] },
+  { name: "Get Angry", exit: "storage room crate", items: [crate("s3", 3)] },
   {
-    id: "canada",
-    label: "Act I — Canada",
-    missions: [
-      { name: "Prologue", tip: "Tornado Spin unlocks here — start working the 75 spin kills immediately.", trophies: [] },
-      { name: "Homecoming", trophies: ["suit-up"] },
-      { name: "A Debt Repaid", trophies: ["hot-head"] },
-      { name: "Last Meal", trophies: ["omega-dead"] },
-      { name: "The One That Got Away", tip: "Big mission: second Nightmare Gate, the forklift impale, Callisto's journal, then the highway chase.", trophies: ["waking-nightmare", "shish-kebab", "greased", "road-rage"] },
-      { name: "Raise Some Hell", trophies: ["recycled", "hell-raisers"] },
-      { name: "Something Much Stronger", trophies: ["berserker-unleashed"] },
-      { name: "Mutant Detected", trophies: ["kicked-the-bucket"] },
-      { name: "One Last Mission", trophies: ["a-firm-handshake"] },
-    ],
+    name: "Bad Blood",
+    exit: "last crate",
+    call: "Last Nightmare Door is here — play its trial to Bronze while you're in it.",
+    items: [door("s1"), crate("s4", 3), whisky("s5")],
   },
+  { name: "In the Shadows", exit: "zipline crate after the Fist", items: [crate("s5", 4), whisky("s6"), whisky("s7")] },
+  { name: "Death Comes to Death", exit: "elevator crate", items: [crate("s6", 1)] },
   {
-    id: "japan",
-    label: "Act II — Japan",
-    missions: [
-      { name: "Jetlag", trophies: ["crash-course", "ground-control"] },
-      { name: "In the Shadows", trophies: ["thats-cheating", "careful-what-you-wish-for"] },
-      { name: "Get Angry", trophies: ["poseidons-kiss"] },
-      { name: "We Were Wrong", tip: "Jean's blind unlocks near the end — the Blindsided farm opens next mission.", trophies: ["saturn-slam"] },
-      { name: "Hell Followed With Him", tip: "Blindsided farm: blind the forest groups at the start, stealth-kill, restart checkpoint.", trophies: [] },
-      { name: "Death Comes to Death", tip: "Helix Claws unlock at the end — from here, use them every time they're off cooldown (100 kills).", trophies: ["the-monster-in-me"] },
-      { name: "Death's Match", trophies: ["struck-dead"] },
-    ],
+    name: "We Were Wrong",
+    exit: "warehouse stairs crate",
+    call: "Helix Claws online from here — R1 area blast in every fight.",
+    items: [crate("s7", 3), whisky("s8")],
   },
-  {
-    id: "madripoor",
-    label: "Act III — Madripoor & the End",
-    missions: [
-      { name: "Roll The Dice", trophies: ["undercover"] },
-      { name: "Red Right Hand", tip: "Slash every market stall the moment the Sabretooth fight starts.", trophies: ["harmers-market", "had-to-put-him-down"] },
-      { name: "Don't Go Gentle", trophies: ["a-previous-life"] },
-      { name: "This Was The Dream", trophies: ["small-mercies"] },
-      { name: "No Coming Back", trophies: ["a-sinister-end", "one-more-story"] },
-    ],
-  },
+  { name: "Hell Followed With Him", exit: "shrine crate", items: [crate("s8", 1), whisky("s9")] },
+  { name: "Sinister Tidings", exit: "the crate", items: [crate("s9", 1)] },
+  { name: "Way Down Low", exit: "Little Uncle", items: [crate("s10", 1), whisky("s10"), whisky("s11")] },
+  { name: "Roll The Dice", exit: "elevator crate", items: [crate("s11", 1), whisky("s12")] },
+  { name: "Field Test", exit: "market stalls crate", items: [crate("s12", 2), whisky("s13")] },
 ];
 
-const GRIND = ["spiral-cut", "parry-perfected", "cache-crusher", "cut-just-as-deep", "blindsided"];
-const COLLECT = ["crate-collector", "full-barrel", "pathways-of-the-mind"];
+const COUNTERS = ["ultimate-predator", "adamantium-armory", "secondary-mutations", "cut-just-as-deep"];
+
+/* Step text leads with the mission name, which the route card already
+   shows — trim it to what's useful mid-mission. */
+function itemText(kind: Kind, text: string) {
+  if (kind === "crate") return text.replace(/^[^(]*\([^)]*\)\.\s*/, "");
+  return text.replace(/^[^:]*:\s*/, "");
+}
 
 /* Three claw slashes: each is a Rage Tier; they fill in sequence and the
    whole set goes berserker red at the platinum. */
 function ClawMeter({ percent, plat }: { percent: number; plat: boolean }) {
   const p = Math.min(100, Math.max(0, percent)) / 100;
   const tier = p >= 1 ? 3 : Math.floor(p * 3) + (p > 0 ? 1 : 0);
-  const fills = [0, 1, 2].map((i) =>
-    Math.min(1, Math.max(0, p * 3 - i))
-  );
+  const fills = [0, 1, 2].map((i) => Math.min(1, Math.max(0, p * 3 - i)));
   return (
     <div className="claw-col">
       <div
@@ -138,12 +167,35 @@ function Counter({
 }
 
 export default function WolverineGuide({ game }: GuideProps) {
-  const { isDone, toggle, getValue, setValue, completion, syncState } =
+  const { isDone, toggle, markDone, raiseValue, getValue, setValue, completion, syncState, seedReady } =
     useProgress(game.slug, game.trophies);
+
+  const seededRef = useRef(false);
+  useEffect(() => {
+    if (seededRef.current) return;
+    if (!seedReady) return;
+    seededRef.current = true;
+    for (const t of game.trophies) {
+      if (!REMAINING.has(t.id)) markDone(t.id, "trophy", "psnprofiles");
+    }
+    for (const [id, value] of Object.entries(COUNTER_SEED)) {
+      raiseValue(`${id}::count`, value, "psnprofiles");
+    }
+  }, [seedReady, markDone, raiseValue, game.trophies]);
 
   const byId = new Map(game.trophies.map((t) => [t.id, t]));
   const t = (id: string) => byId.get(id) as Trophy;
-  const countOf = (id: string) => getValue(`${id}::count`);
+  const stepText = (trophy: string, step: string) =>
+    t(trophy).steps?.find((s) => s.id === step)?.text ?? "";
+  const itemId = (it: RouteItem) => `${it.trophy}::${it.step}`;
+
+  const found = (trophy: keyof typeof FOUND_BEFORE_ROUTE) =>
+    FOUND_BEFORE_ROUTE[trophy] +
+    ROUTE.flatMap((s) => s.items)
+      .filter((it) => it.trophy === trophy && isDone(itemId(it)))
+      .reduce((sum, it) => sum + it.n, 0);
+
+  const cleared = ROUTE.filter((s) => s.items.every((it) => isDone(itemId(it)))).length;
 
   const check = (id: string) => (
     <input
@@ -154,66 +206,40 @@ export default function WolverineGuide({ game }: GuideProps) {
     />
   );
 
-  const row = (id: string, withCounter = true) => {
-    const trophy = t(id);
-    const done = isDone(id);
-    const cval = trophy.counter ? countOf(id) : 0;
-    const met = trophy.counter ? cval >= trophy.counter : false;
+  const bar = (id: string, value: number, auto: boolean) => {
+    const target = t(id).counter!;
+    const full = value >= target;
     return (
-      <div key={id} className={`trow${done ? " done" : ""}`}>
-        {check(id)}
-        <div className="body">
-          <div className="thead-line">
-            <TrophyIcon type={trophy.type} size={15} dim={!done} />
-            <span className="tname">{trophy.name}</span>
-            {met && !done && <span className="badge met">Target met</span>}
-            <span className="spacer" />
-            {withCounter && trophy.counter && (
-              <Counter
-                value={cval}
-                target={trophy.counter}
-                onCommit={(n) => setValue(`${id}::count`, n)}
-                label={trophy.name}
-              />
-            )}
-          </div>
-          <p className="tdesc">{trophy.description}</p>
-          {withCounter && trophy.counter && (
-            <div className={`cbar${met ? " full" : ""}`}>
-              <i style={{ width: `${Math.min(100, (cval / trophy.counter) * 100)}%` }} />
-            </div>
-          )}
-          {trophy.steps && (
-            <div className="steps">
-              {trophy.steps.map((s) => {
-                const sid = `${trophy.id}::${s.id}`;
-                return (
-                  <label key={s.id} className={`step${isDone(sid) ? " done" : ""}`}>
-                    <input
-                      type="checkbox"
-                      checked={isDone(sid)}
-                      onChange={() => toggle(sid, "step")}
-                    />
-                    <span>{s.text}</span>
-                  </label>
-                );
-              })}
-            </div>
-          )}
-          {trophy.note && (
-            <div className="tnote">
-              <ReactMarkdown>{trophy.note}</ReactMarkdown>
-            </div>
+      <div key={id} className={`bar-row${full ? " full" : ""}`}>
+        <div className="bar-top">
+          {check(id)}
+          <TrophyIcon type={t(id).type} size={14} dim={!isDone(id)} />
+          <span className="bar-lbl">{t(id).name}</span>
+          {full && !isDone(id) && <span className="badge met">Target met</span>}
+          <span className="spacer" />
+          {auto ? (
+            <span className="bar-val num">
+              <b>{value}</b>/{target}
+            </span>
+          ) : (
+            <Counter
+              value={value}
+              target={target}
+              onCommit={(n) => setValue(`${id}::count`, n)}
+              label={t(id).name}
+            />
           )}
         </div>
+        <div className={`cbar${full ? " full" : ""}`}>
+          <i style={{ width: `${Math.min(100, (value / target) * 100)}%` }} />
+        </div>
+        {auto && <p className="bar-auto" style={{ marginTop: 5 }}>Fills as you tick the route</p>}
       </div>
     );
   };
 
-  const crates = countOf("crate-collector");
-  const bottles = countOf("full-barrel");
-  const doors = countOf("pathways-of-the-mind");
-  const found = crates + bottles + doors;
+  const doneTrophies = game.trophies.filter((x) => !REMAINING.has(x.id));
+  const doneCount = doneTrophies.filter((x) => isDone(x.id)).length;
 
   return (
     <div className={`wlv${isDone("im-the-best-there-is") ? " plat" : ""}`}>
@@ -235,21 +261,15 @@ export default function WolverineGuide({ game }: GuideProps) {
             </h1>
             <p className="plat-line">
               <TrophyIcon type="platinum" size={15} /> {game.platinumName} —
-              one clean run on &ldquo;The Man&rdquo;, nothing missable
+              story done, {completion.total - completion.earned} left, all cleanup
             </p>
             <div className="meta-row">
               <span>
-                Difficulty <b>{game.difficulty}/10</b>
-              </span>
-              <span>
-                Hours <b>~{game.hoursToPlat}</b>
+                Route <b className="num">{cleared}/14</b> missions
               </span>
               <span className="num">
                 {(["platinum", "gold", "silver", "bronze"] as const)
-                  .map(
-                    (type) =>
-                      `${completion.byType[type].earned}/${completion.byType[type].total}`
-                  )
+                  .map((type) => `${completion.byType[type].earned}/${completion.byType[type].total}`)
                   .join(" · ")}{" "}
                 <b>P·G·S·B</b>
               </span>
@@ -262,155 +282,171 @@ export default function WolverineGuide({ game }: GuideProps) {
           />
         </header>
 
-        {/* ═══ Phase 1: The Run ═══ */}
+        {/* ═══ Setup ═══ */}
+        <div className="panel">
+          <ul className="setup">
+            <li><b>The Man</b> difficulty</li>
+            <li>Settings › Visuals: <b>Collectibles + Interact Shader</b> on</li>
+            <li>Equip <b>Crate Finder</b> and <b>Whisky Finder</b> Adaptations</li>
+            <li>Replay from the <b>bed in the Nightmare Cabin</b></li>
+            <li>Items save on pickup — <b>quit right after the last one</b></li>
+            <li>Partly-done missions: sweep every spot in order; found ones won&rsquo;t be there</li>
+          </ul>
+        </div>
+
+        {/* ═══ Cleanup route ═══ */}
         <section>
           <div className="sec-head">
             <span className="ord">01</span>
             <h2>
-              <span className="disp">The Run — story &amp; collectibles</span>
+              <span className="disp">Cleanup Route</span>
             </h2>
           </div>
           <p className="sec-sum">
-            Thirty missions with the collectible guide open and the
-            Collectibles + Interact shaders on (Settings → Visuals). Every
-            trophy below is pinned to the mission where it happens, in play
-            order.
+            14 replays in speedrun order: 23 crates, 13 whisky bottles and the
+            last Nightmare Door. Tick items as they pop — the bars below fill
+            with them.
           </p>
-          {ACTS.map((act) => (
-            <div key={act.id} className={`act ${act.id}`}>
-              <p className="act-name">{act.label}</p>
-              {act.missions.map((m) => (
-                <div key={m.name} className="mission">
-                  <p className="m-name">
-                    {m.name}
-                    {m.where && <span className="where"> — {m.where}</span>}
-                  </p>
-                  {m.tip && <p className="m-tip">⚡ {m.tip}</p>}
-                  {m.trophies.length > 0 && (
-                    <div className="m-body panel">
-                      {m.trophies.map((id) => row(id))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          ))}
-        </section>
-
-        {/* ═══ The 102 ═══ */}
-        <section>
-          <div className="sec-head">
-            <span className="ord">102</span>
-            <h2>
-              <span className="disp">The Collectibles</span>
-            </h2>
-          </div>
-          <p className="sec-sum">
-            68 Material Crates, 20 Whisky Bottles, 14 Nightmare Doors. They
-            carry over into mission replay, so nothing is ever lost.
-          </p>
-          <div className="cgrid">
-            {COLLECT.map((id) => {
-              const target = t(id).counter!;
-              const val = countOf(id);
+          <div className="route">
+            {ROUTE.map((stop, i) => {
+              const done = stop.items.filter((it) => isDone(itemId(it))).length;
+              const all = done === stop.items.length;
               return (
-                <div key={id} className={`ccard${val >= target ? " full" : ""}`}>
-                  <p className="cnum num">
-                    <b>{val}</b>/{target}
-                  </p>
-                  <p className="clbl">
-                    {id === "crate-collector"
-                      ? "Material Crates"
-                      : id === "full-barrel"
-                        ? "Whisky Bottles"
-                        : "Nightmare Doors"}
-                  </p>
-                  <div className={`cbar${val >= target ? " full" : ""}`}>
-                    <i style={{ width: `${Math.min(100, (val / target) * 100)}%` }} />
+                <div key={stop.name} className={`stop${all ? " cleared" : ""}`}>
+                  <div className="stop-head">
+                    <span className="stop-num num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="stop-name">{stop.name}</span>
+                    <span className="spacer" />
+                    <span className="stop-tally num">
+                      {all ? "cleared" : `${done}/${stop.items.length}`}
+                    </span>
                   </div>
-                  <div style={{ marginTop: 10 }}>
-                    <Counter
-                      value={val}
-                      target={target}
-                      onCommit={(n) => setValue(`${id}::count`, n)}
-                      label={t(id).name}
-                    />
+                  {stop.call && <p className="stop-call">⚡ {stop.call}</p>}
+                  <p className="stop-exit">
+                    Exit after: <b>{stop.exit}</b>
+                  </p>
+                  <div className="items">
+                    {stop.items.map((it) => {
+                      const id = itemId(it);
+                      const label =
+                        it.kind === "crate"
+                          ? `Crate${it.n > 1 ? ` ×${it.n}` : ""}`
+                          : it.kind === "whisky"
+                            ? "Whisky"
+                            : "Door";
+                      return (
+                        <label key={id} className={`item${isDone(id) ? " done" : ""}`}>
+                          <input
+                            type="checkbox"
+                            checked={isDone(id)}
+                            onChange={() => toggle(id, "step")}
+                            aria-label={`${stop.name} ${label}`}
+                          />
+                          <span className={`ichip ${it.kind}`}>{label}</span>
+                          <span className="itext">
+                            <ReactMarkdown
+                              components={{ p: ({ children }) => <>{children}</> }}
+                            >
+                              {itemText(it.kind, stepText(it.trophy, it.step))}
+                            </ReactMarkdown>
+                          </span>
+                        </label>
+                      );
+                    })}
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="total-bar">
-            <p className="lbl num">
-              <span>All collectibles</span>
-              <span>{found} / 102</span>
-            </p>
-            <div className={`cbar${found >= 102 ? " full" : ""}`}>
-              <i style={{ width: `${Math.min(100, (found / 102) * 100)}%` }} />
-            </div>
-          </div>
-          <div className="panel" style={{ marginTop: 14 }}>
-            {row("crate-collector", false)}
-            {row("but-a-dram")}
-            {row("full-barrel", false)}
-            {row("pathways-of-the-mind", false)}
-            {row("adamantium-armory")}
-            {row("secondary-mutations")}
-          </div>
         </section>
 
-        {/* ═══ Grind bars ═══ */}
-        <section>
-          <div className="sec-head">
-            <span className="ord">∞</span>
-            <h2>
-              <span className="disp">Keep the claws busy</span>
-            </h2>
-          </div>
-          <p className="sec-sum">
-            Counters that fill while you play. Check the in-game trophy
-            progress now and then and mirror the numbers here.
-          </p>
-          <div className="panel">{GRIND.map((id) => row(id))}</div>
-        </section>
-
-        {/* ═══ Gate before phase 2 ═══ */}
-        <div className="gate">
-          <span className="mark">!</span>
-          <p>
-            <b>Before the credits roll:</b> get at least <b>bronze in all 14
-            Nightmare Trials</b>. The hidden 15th trial —
-            and REPRESSED MEMORIES with it — will not appear otherwise. One
-            of them also needs an <b>Adamantium</b> rank, but any trial will
-            do and you can&rsquo;t die on &ldquo;The Man&rdquo;.
-          </p>
-        </div>
-
-        {/* ═══ Phase 2: Hidden memory ═══ */}
+        {/* ═══ Counters ═══ */}
         <section>
           <div className="sec-head">
             <span className="ord">02</span>
             <h2>
-              <span className="disp">The Hidden Memory</span>
+              <span className="disp">Counters</span>
             </h2>
           </div>
-          <p className="sec-sum">{game.phases?.[1]?.summary}</p>
+          <p className="sec-sum">
+            Collectibles fill from the route. Level, suits, adaptation and
+            Helix kills ride along — mirror the in-game numbers now and then.
+            After the crate route: Touchpad › Suits, craft 3 more.
+          </p>
           <div className="panel">
-            {row("adamantium-dreams")}
-            {row("repressed-memories")}
+            <div className="bars">
+              {bar("crate-collector", found("crate-collector"), true)}
+              {bar("full-barrel", found("full-barrel"), true)}
+              {bar("pathways-of-the-mind", found("pathways-of-the-mind"), true)}
+              {COUNTERS.map((id) => bar(id, getValue(`${id}::count`), false))}
+            </div>
+          </div>
+          <div className="panel">
+            {COUNTERS.map((id) => (
+              <div key={id} className={`trow${isDone(id) ? " done" : ""}`}>
+                <div className="body">
+                  <div className="thead-line">
+                    <TrophyIcon type={t(id).type} size={15} dim={!isDone(id)} />
+                    <span className="tname">{t(id).name}</span>
+                  </div>
+                  {t(id).note && (
+                    <div className="tnote">
+                      <ReactMarkdown>{t(id).note!}</ReactMarkdown>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* ═══ Phase 3: Cleanup ═══ */}
+        {/* ═══ Gate before the finale ═══ */}
+        <div className="gate">
+          <span className="mark">!</span>
+          <p>
+            <b>Before the hidden trial:</b> every one of the 14 trial
+            figurines needs at least <b>Bronze</b>. The 14th door is in Bad
+            Blood — clear its trial on the route. Adamantium isn&rsquo;t
+            needed; Adamantium Dreams is already done.
+          </p>
+        </div>
+
+        {/* ═══ Finale ═══ */}
         <section>
           <div className="sec-head">
             <span className="ord">03</span>
             <h2>
-              <span className="disp">Cleanup</span>
+              <span className="disp">Nightmare Cabin Finale</span>
             </h2>
           </div>
-          <p className="sec-sum">{game.phases?.[2]?.summary}</p>
-          <div className="panel">{row("ultimate-predator")}</div>
+          <p className="sec-sum">{game.phases?.find((p) => p.id === "p4")?.summary}</p>
+          <div className="panel">
+            <div className={`trow${isDone("repressed-memories") ? " done" : ""}`}>
+              {check("repressed-memories")}
+              <div className="body">
+                <div className="thead-line">
+                  <TrophyIcon type="gold" size={15} dim={!isDone("repressed-memories")} />
+                  <span className="tname">Repressed Memories</span>
+                </div>
+                <p className="tdesc">{t("repressed-memories").description}</p>
+                <div className="steps">
+                  {(t("repressed-memories").steps ?? []).map((s) => {
+                    const sid = `repressed-memories::${s.id}`;
+                    return (
+                      <label key={s.id} className={`step${isDone(sid) ? " done" : ""}`}>
+                        <input
+                          type="checkbox"
+                          checked={isDone(sid)}
+                          onChange={() => toggle(sid, "step")}
+                        />
+                        <span>{s.text}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* ═══ Platinum ═══ */}
@@ -419,16 +455,39 @@ export default function WolverineGuide({ game }: GuideProps) {
           <div style={{ flex: 1 }}>
             <span className="tname">I&rsquo;m The Best There Is...</span>
             <p className="tdesc">
-              ...and what I do is collect every last trophy. ~20 hours, one
-              run, claws out.
+              ...and what I do is collect every last trophy. Pops the moment
+              the eighth one above lands.
             </p>
           </div>
           {check("im-the-best-there-is")}
         </div>
 
+        {/* ═══ Done ═══ */}
+        <details className="done-list">
+          <summary>
+            <span className="disp">Done</span>
+            <span className="badge num">
+              {doneCount}/{doneTrophies.length} earned
+            </span>
+          </summary>
+          <div className="done-grid">
+            {doneTrophies.map((x) => (
+              <label key={x.id} className="done-item">
+                <input
+                  type="checkbox"
+                  checked={isDone(x.id)}
+                  onChange={() => toggle(x.id, "trophy")}
+                />
+                <TrophyIcon type={x.type} size={12} dim={!isDone(x.id)} />
+                {x.name}
+              </label>
+            ))}
+          </div>
+        </details>
+
         <footer>
           <p>
-            Checkboxes and counters sync to your Trophy Room account;
+            Route ticks and counters sync to your Trophy Room account;
             Cmd/Ctrl+Z undoes an accidental tick. When the platinum lands,
             the claws go red and the Vault picks it up on its own.
           </p>

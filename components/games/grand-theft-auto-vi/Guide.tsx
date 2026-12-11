@@ -191,16 +191,16 @@ function AppHead({
 }
 
 export default function GtaGuide({ game }: GuideProps) {
-  const { isDone, toggle, markDone, getValue, setValue, completion, syncState } =
+  const { isDone, toggle, markDone, getValue, setValue, completion, syncState, seedReady } =
     useProgress(game.slug, game.trophies);
 
   const seededRef = useRef(false);
   useEffect(() => {
     if (seededRef.current) return;
-    if (syncState !== "synced" && syncState !== "local") return;
+    if (!seedReady) return;
     seededRef.current = true;
     for (const id of EARNED_SEED) markDone(id, "trophy");
-  }, [syncState, markDone]);
+  }, [seedReady, markDone]);
 
   const byId = new Map(game.trophies.map((t) => [t.id, t]));
   const t = (id: string) => byId.get(id) as Trophy;

@@ -6,7 +6,7 @@ developer: Insomniac Games
 released: 2026-09-15
 platinumName: "I'm The Best There Is..."
 difficulty: 2
-hoursToPlat: 20
+hoursToPlat: 18
 playthroughs: 1
 missableCount: 0
 psnProfilesGameId: 42806
@@ -14,211 +14,158 @@ accent: "#B3261E"
 
 phases:
   - id: p1
-    title: Story and all collectibles
-    summary: Play the 30 missions with the collectible guide open, grabbing all 102 collectibles and every mission-specific trophy along the way.
+    title: Story
+    summary: Beat the story. Done.
   - id: p2
-    title: Hidden memory
-    summary: After the credits, clear the secret 15th Nightmare Trial and follow the scent trail outside the Nightmare Cabin.
+    title: Collectible cleanup route
+    summary: Replay 14 missions from the Nightmare Cabin bed and grab the 23 crates, 13 whisky bottles and 1 Nightmare Door still missing.
   - id: p3
-    title: Cleanup
-    summary: Replay missions from the bed in the Nightmare Cabin for any leftover grind counters, collectibles, or Level 36 XP.
+    title: Counters
+    summary: Level 36, Adaptation 10, 20 suits and 100 Helix Claws kills mostly finish themselves during the cleanup route.
+  - id: p4
+    title: Nightmare Cabin finale
+    summary: Bronze on all 14 trials, then the hidden 15th trial "Best There Is", then follow the scent outside the cabin.
 
 trophies:
   - id: im-the-best-there-is
     name: "I'm The Best There Is..."
     type: platinum
     description: Collect all Trophies
+    missable: false
+    dlc: false
+    requires: [ultimate-predator, adamantium-armory, secondary-mutations, crate-collector, full-barrel, cut-just-as-deep, pathways-of-the-mind, repressed-memories]
+
+  - id: crate-collector
+    name: Crate Collector
+    type: silver
+    description: Collect all Material Crates
+    phase: p2
+    missable: false
+    dlc: false
+    counter: 68
+    note: |
+      **45/68. 23 left.** Turn on Settings > Visuals > Collectibles and Interact Shader, and equip the **Crate Finder** Adaptation before you start. Replay from the bed in the Nightmare Cabin. Collectibles save the moment you grab them; you can quit the mission right after the last one.
+      Each mission's screen only shows a count, not which crate. Where only some are missing, sweep all of them in order; the found ones simply won't be there.
+    steps:
+      - id: s1
+        text: "Knock Knock (1 of 2 missing). Crate A: in the power station right after the laser turret vehicle, behind the counter. Crate B: after the server room reavers, climb up; through the vent grate straight ahead."
+      - id: s2
+        text: "One Last Mission (2 of 3 missing). Crate A: at the start, through the doorway behind the bar. Crate B: Track down Jean, past the up-stairs, take the stairs on the left going down. Crate C: after the rooftop chase and Hand ninja fight, down the pier on the left, at the end."
+      - id: s3
+        text: "Get Angry (3 of 5 missing). A: alley to the right of the arcade. B: Sleepy Kiss bar elevator down, look right at the bottom. C: after breaking the first 3 incense burners, exit; short corridor on the right, hidden behind other crates. D: after the cave cutscene, swing the poles, turn around at the top, far end. E: after the elevator, right side of the storage room."
+      - id: s4
+        text: "Bad Blood (3 of 4 missing). A: rope lift up, zipline, next building behind breakable boxes. B: after meeting Jean, top of the scaffolding. C: next building, go left (Jean over a blue lift) or drop right. D: ride the lift Jean moves, turn around and drop to the other building, right, through a doorway. Penthouse code 1924."
+      - id: s5
+        text: "In the Shadows (4 of 7 missing). 1: arcade, turn around, stairs down. 2: third rooftop detector, face it, go left to the next roof. 3: roof above the whisky bottle, jump the ramp, right corner. 4: climb the big pipe, zipline, next to the 4th detector. 5: noodle truck drop-off at the construction site, go left around the corner by the digger. 6: after the Chosen, secret door, corridor, turn left, corner. 7: after the Fist fight, ride the zipline and jump off halfway; crate on your left."
+      - id: s6
+        text: "Death Comes to Death (1 of 3 missing). A: very start, before jumping down, go left behind metal vents. B: pipe room after the security check, go right and under a pipe. C: after following drag marks, right of an elevator."
+      - id: s7
+        text: "We Were Wrong (3 of 5 missing). 1: start, follow drag marks to the Alchemax truck, behind it in boxes. 2: Saturn room, climb where the archers were. 3: past the whisky, after the fight and the overturned car, go left to the road's end, look right. 4: through the broken wall into the container yard, behind the truck on the left. 5: after the big warehouse fight, tear the gate, downstairs, turn left."
+      - id: s8
+        text: "Hell Followed With Him (1 of 4 missing). A: start, past Jean at the weapon rack, left around the corner. B: back right stairs up to the training area, left corner. C: forest fight area, stay right and push up. D: right after opening the huge shrine doors, immediately left."
+      - id: s9
+        text: "Sinister Tidings (0 of 1). Interact with the bathroom sink, crate is in Shiro's hidden room upstairs."
+      - id: s10
+        text: "Way Down Low (1 of 4 missing). A: truck at the first checkpoint after freeing civilians. B: civilian truck at the next checkpoint. C: backtrack, side road to its end, checkpoint truck. D: past the first whisky near the radio tower, rooftop with satellite dishes on the right."
+      - id: s11
+        text: "Roll The Dice (0 of 1). After the casino backroom reavers, before the service elevator, look right."
+      - id: s12
+        text: "Field Test (0 of 2). A: after freeing civilians, follow the street to a red car, turn left. B: after the turret vehicle and the lone sentinel, left side of the area near market stalls."
+
+  - id: full-barrel
+    name: Full Barrel
+    type: silver
+    description: Collect all Whisky Bottles
+    phase: p2
+    missable: false
+    dlc: false
+    counter: 20
+    note: |
+      **7/20. 13 left.** A blue scent trail leads to every bottle when you're close. Equip the **Whisky Finder** Adaptation.
+    steps:
+      - id: s1
+        text: "Raise Some Hell: Cold Lake. Exit the Nightmare Door, go forward and left, smash the yellow door in the corner."
+      - id: s2
+        text: "Knock Knock: Tenth Man. After Victor pulls you out of the rubble, follow the scent into the building right next to you."
+      - id: s3
+        text: "Mutant Detected: Fist of Legend. Past the Nightmare Door, next room, left corner by the locked door. Break the crate in front of the panel, code 5413, crawl the vent, bottle on the table."
+      - id: s4
+        text: "One Last Mission: The Old Man. Right after talking to Victor at the start, turn around and grab the bottle Logan set down."
+      - id: s5
+        text: "Bad Blood: Fatal Attractions. After crate C, turn around and follow the scent, climb the wall."
+      - id: s6
+        text: "In the Shadows: Best There Is. Back on the 3rd detector roof, swing the pole ahead, bottle on the roof below."
+      - id: s7
+        text: "In the Shadows: Berserker Brew. Hand hideout, red-lit room in the back left where you talk to the three Chosen, on a table."
+      - id: s8
+        text: "We Were Wrong: Revolto. Outside, follow footprints to the split path; behind the truck on the left."
+      - id: s9
+        text: "Hell Followed With Him: The Itsu Single Malt. After Jean holds the two rocks for your climb, drop down from the small hut."
+      - id: s10
+        text: "Way Down Low: Wild Canadian Whisky. After the reaver key section, hook up the building, turn left, follow the short path."
+      - id: s11
+        text: "Way Down Low: Little Uncle. Right after the Nightmare Door, jump down to the building below."
+      - id: s12
+        text: "Roll The Dice: Blood and Bourbon. In the casino, 2nd floor bar, talk to the bartender."
+      - id: s13
+        text: "Field Test: Captain Terror. Leave the warehouse after the 3rd fight (sentinel group); straight ahead."
+
+  - id: pathways-of-the-mind
+    name: Pathways of the Mind
+    type: silver
+    description: Discover all Nightmare Doors
+    phase: p2
+    missable: false
+    dlc: false
+    counter: 14
+    note: |
+      **13/14.** The missing one is in **Bad Blood**.
+    steps:
+      - id: s1
+        text: "Bad Blood: Shinjuku Shuffle. After the street fight you land back on the street; follow the roots in front of you up the building. Play the trial to at least Bronze while you're in it."
+
+  # Step ids s1/s3/s4 keep the meanings they had in the first version of
+  # this guide (s2 was "finish the story", now done and dropped).
+  - id: repressed-memories
+    name: Repressed Memories
+    type: gold
+    description: Unlock the hidden memory in Nightmare Trials
+    phase: p4
+    missable: false
+    dlc: false
+    requires: [pathways-of-the-mind]
+    note: |
+      Needs **Bronze on all 14 trials** plus the hidden 15th. Adamantium isn't needed (Adamantium Dreams is already done).
+    steps:
+      - id: s1
+        text: "In the Nightmare Cabin, flip through the trial figurines and confirm every one of the 14 shows at least Bronze. Replay any that don't."
+      - id: s3
+        text: "Play 'Best There Is', the bottom-right figurine on the shelf. Bronze is enough."
+      - id: s4
+        text: "Walk out of the Nightmare Cabin, follow the scent line, watch the cutscene at the end. Trophy pops."
+
+  - id: adamantium-armory
+    name: Adamantium Armory
+    type: gold
+    description: Craft enough suits to fully upgrade your Health
     phase: p3
     missable: false
     dlc: false
-    requires: []
-
-  - id: hot-head
-    name: Hot Head
-    type: bronze
-    description: Hit Rage Tier 3
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
+    requires: [crate-collector]
+    counter: 20
     note: |
-      Story. Unlocks during Mission: A Debt Repaid.
+      **17/20 suits.** Crates give the materials. After the crate route, press Touchpad > Suits and craft 3 more. Deluxe Edition DLC suits don't count.
 
-  - id: omega-dead
-    name: Omega Dead
-    type: silver
-    description: Defeat Omega Red
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Last Meal.
-
-  - id: road-rage
-    name: Road Rage
-    type: bronze
-    description: Complete Canada Highway Chase
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: The One That Got Away.
-
-  - id: hell-raisers
-    name: Hell Raisers
-    type: bronze
-    description: Destroy the Refinery
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Raise Some Hell.
-
-  - id: berserker-unleashed
-    name: Berserker Unleashed
-    type: bronze
-    description: Fly into a Berserker Rage
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Something Much Stronger.
-
-  - id: kicked-the-bucket
-    name: Kicked the Bucket
-    type: silver
-    description: Defeat the Sentinel Prototype
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Mutant Detected.
-
-  - id: a-firm-handshake
-    name: A Firm Handshake
-    type: bronze
-    description: Meet The Hand
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks during Mission: One Last Mission.
-
-  - id: crash-course
-    name: Crash Course
-    type: bronze
-    description: Survive Plane Crash
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks during Mission: Jetlag.
-
-  - id: careful-what-you-wish-for
-    name: Careful What You Wish For
-    type: bronze
-    description: 'Save "Walter"'
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks during Mission: In the Shadows.
-
-  - id: struck-dead
-    name: Struck Dead
-    type: silver
-    description: Defeat Deathstrike
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Death's Match. Comes after The Monster In Me even though the list shows it first.
-
-  - id: the-monster-in-me
-    name: The Monster In Me
-    type: bronze
-    description: Survive the Helix Engine
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Death Comes to Death.
-
-  - id: undercover
-    name: Undercover
-    type: bronze
-    description: Dress up as Patch
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks at the start of Mission: Roll The Dice.
-
-  - id: a-previous-life
-    name: A Previous Life
-    type: bronze
-    description: Learn the truth about your past
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: Don't Go Gentle. Comes after Had To Put Him Down even though the list shows it first.
-
-  - id: had-to-put-him-down
-    name: Had To Put Him Down
-    type: silver
-    description: Defeat Sabretooth
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks during Mission: Red Right Hand.
-
-  - id: small-mercies
-    name: Small Mercies
-    type: bronze
-    description: Set Walter free
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks during Mission: This Was The Dream.
-
-  - id: a-sinister-end
-    name: A Sinister End
-    type: silver
-    description: Defeat Essex
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Unlocks after Mission: No Coming Back.
-
-  - id: one-more-story
-    name: One More Story
+  - id: secondary-mutations
+    name: Secondary Mutations
     type: gold
-    description: Complete the Main Story
-    phase: p1
+    description: Reach Adaptation Level 10
+    phase: p3
     missable: false
     dlc: false
-    requires: [a-sinister-end]
+    counter: 10
     note: |
-      Story. Unlocks after Mission: No Coming Back. Opens the Nightmare Cabin, Mission Select, and NG+ (NG+ isn't needed for anything).
+      **6/10.** Adaptation levels come from whisky bottles and Nightmare Gates. 13 more bottles plus the last door should carry it. If it's still short, replay trials for higher scores (more Adaptation XP). Check Touchpad > Adaptations.
 
   - id: ultimate-predator
     name: Ultimate Predator
@@ -227,294 +174,224 @@ trophies:
     phase: p3
     missable: false
     dlc: false
-    requires: []
     counter: 36
     note: |
-      XP comes from enemy kills (not Nightmare Trials), interactables, and XP Caches. Finishing the story usually gets you to Level 34 to 36. If you're short, replay missions with lots of enemies.
-
-  - id: suit-up
-    name: Suit Up
-    type: bronze
-    description: Craft your first Suit
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Story. Comes with the suit crafting tutorial in Mission: Homecoming (Canada).
-
-  - id: adamantium-armory
-    name: Adamantium Armory
-    type: gold
-    description: Craft enough suits to fully upgrade your Health
-    phase: p1
-    missable: false
-    dlc: false
-    requires: [crate-collector]
-    counter: 20
-    steps:
-      - id: s1
-        text: Collect all 68 Material Crates
-      - id: s2
-        text: Craft all 20 standard suits from the Suits menu (Touchpad)
-    note: |
-      You need 20 crafted suits. **Deluxe Edition DLC suits don't count**, so craft the standard ones.
-
-  - id: secondary-mutations
-    name: Secondary Mutations
-    type: gold
-    description: Reach Adaptation Level 10
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Adaptation levels come from Nightmare Gates and Whisky Bottles. If you follow the collectible guide it pops at around 15 of 20 bottles and 10 of 14 doors, so you'll have it well before 100%.
-
-  - id: crate-collector
-    name: Crate Collector
-    type: silver
-    description: Collect all Material Crates
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    counter: 68
-    note: |
-      68 total. Turn on Settings > Visuals > Collectibles and Interact Shaders so they're outlined.
-
-  - id: but-a-dram
-    name: But a Dram
-    type: bronze
-    description: Collect first Whisky Bottle
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-
-  - id: full-barrel
-    name: Full Barrel
-    type: silver
-    description: Collect all Whisky Bottles
-    phase: p1
-    missable: false
-    dlc: false
-    requires: [but-a-dram]
-    counter: 20
-    note: |
-      20 total. Collectibles carry over into mission replay.
-
-  - id: ground-control
-    name: Ground Control
-    type: bronze
-    description: Push 3 enemies out of the plane
-    phase: p1
-    missable: false
-    dlc: false
-    requires: []
-    note: |
-      Mission: Jetlag (Japan). After you climb back into the plane, fight near the holes in the hull and the wind pulls enemies out. Hard to miss.
+      **34/36.** Mission replays give XP; trials don't. Fight everything on the route and break XP caches. If short at the end, replay an enemy-heavy mission (We Were Wrong or Way Down Low).
 
   - id: cut-just-as-deep
     name: Cut Just As Deep
     type: bronze
     description: Kill 100 enemies with the Helix Claws
-    phase: p1
+    phase: p3
     missable: false
     dlc: false
-    requires: []
     counter: 100
     note: |
-      Helix Claws unlock at the end of Mission: Death Comes to Death, so this is late game only. **Use the ability every time it's off cooldown.** You can farm the rest in trials or replays.
+      **37/100.** Helix Claws unlock at the end of Death Comes to Death. Press **R1** for the area blast whenever the cooldown circle (bottom right) is full. Use it in every fight from **We Were Wrong onward** on the route. If still short, farm in Nightmare Trials or a fight-heavy replay.
 
+  - id: hot-head
+    name: Hot Head
+    type: bronze
+    description: Hit Rage Tier 3
+    missable: false
+    dlc: false
+  - id: omega-dead
+    name: Omega Dead
+    type: silver
+    description: Defeat Omega Red
+    missable: false
+    dlc: false
+  - id: road-rage
+    name: Road Rage
+    type: bronze
+    description: Complete Canada Highway Chase
+    missable: false
+    dlc: false
+  - id: hell-raisers
+    name: Hell Raisers
+    type: bronze
+    description: Destroy the Refinery
+    missable: false
+    dlc: false
+  - id: berserker-unleashed
+    name: Berserker Unleashed
+    type: bronze
+    description: Fly into a Berserker Rage
+    missable: false
+    dlc: false
+  - id: kicked-the-bucket
+    name: Kicked the Bucket
+    type: silver
+    description: Defeat the Sentinel Prototype
+    missable: false
+    dlc: false
+  - id: a-firm-handshake
+    name: A Firm Handshake
+    type: bronze
+    description: Meet The Hand
+    missable: false
+    dlc: false
+  - id: crash-course
+    name: Crash Course
+    type: bronze
+    description: Survive Plane Crash
+    missable: false
+    dlc: false
+  - id: careful-what-you-wish-for
+    name: Careful What You Wish For
+    type: bronze
+    description: Save "Walter"
+    missable: false
+    dlc: false
+  - id: struck-dead
+    name: Struck Dead
+    type: silver
+    description: Defeat Deathstrike
+    missable: false
+    dlc: false
+  - id: the-monster-in-me
+    name: The Monster In Me
+    type: bronze
+    description: Survive the Helix Engine
+    missable: false
+    dlc: false
+  - id: undercover
+    name: Undercover
+    type: bronze
+    description: Dress up as Patch
+    missable: false
+    dlc: false
+  - id: a-previous-life
+    name: A Previous Life
+    type: bronze
+    description: Learn the truth about your past
+    missable: false
+    dlc: false
+  - id: had-to-put-him-down
+    name: Had To Put Him Down
+    type: silver
+    description: Defeat Sabretooth
+    missable: false
+    dlc: false
+  - id: small-mercies
+    name: Small Mercies
+    type: bronze
+    description: Set Walter free
+    missable: false
+    dlc: false
+  - id: a-sinister-end
+    name: A Sinister End
+    type: silver
+    description: Defeat Essex
+    missable: false
+    dlc: false
+  - id: one-more-story
+    name: One More Story
+    type: gold
+    description: Complete the Main Story
+    phase: p1
+    missable: false
+    dlc: false
+  - id: suit-up
+    name: Suit Up
+    type: bronze
+    description: Craft your first Suit
+    missable: false
+    dlc: false
+  - id: but-a-dram
+    name: But a Dram
+    type: bronze
+    description: Collect first Whisky Bottle
+    missable: false
+    dlc: false
+  - id: ground-control
+    name: Ground Control
+    type: bronze
+    description: Push 3 enemies out of the plane
+    missable: false
+    dlc: false
   - id: thats-cheating
-    name: "That's Cheating"
+    name: That's Cheating
     type: bronze
     description: Free the stuffed animals from the claw machines
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    steps:
-      - id: s1
-        text: Find the hidden room behind the machine at the back of the arcade
-      - id: s2
-        text: Destroy every claw machine during or after the fight
-    note: |
-      Mission: In the Shadows (Japan), right at the start.
-
   - id: poseidons-kiss
-    name: "Poseidon's Kiss"
+    name: Poseidon's Kiss
     type: bronze
     description: Activate the kissing toilet in the Tokyo bar bathroom
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Mission: Get Angry (Japan). After the sniper fight, go into the Sleepy Kiss bar, head downstairs into the bathroom on the right, and interact with the face on the wall. Wait for the music to play.
-
   - id: cache-crusher
     name: Cache Crusher
     type: bronze
     description: Destroy 100 XP Caches
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    counter: 100
-    note: |
-      There are far more than 100, and the interact shader outlines them. They look different from region to region.
-
   - id: parry-perfected
     name: Parry Perfected
     type: bronze
     description: Parry 500 times
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    counter: 500
-    note: |
-      Parry blue-glowing attacks. You'll usually hit 500 by playing normally. Farm the rest in trials if you need to.
-
   - id: saturn-slam
     name: Saturn Slam
     type: bronze
     description: Drop Saturn onto The Hand in Japan
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Mission: We Were Wrong (Japan), early on, in the room with hanging planets. Stealth-kill the enemy on the left, then cut Saturn's rope while enemies are standing under it.
-
   - id: waking-nightmare
     name: Waking Nightmare
     type: bronze
-    description: 'Discover a Nightmare Door "in the wild"'
-    phase: p1
+    description: Discover a Nightmare Door "in the wild"
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Story. Pops at the **second** Nightmare Gate (Mission: The One That Got Away), not the first. This is also what unlocks Mission Select.
-
-  - id: pathways-of-the-mind
-    name: Pathways of the Mind
-    type: silver
-    description: Discover all Nightmare Doors
-    phase: p1
-    missable: false
-    dlc: false
-    requires: [waking-nightmare]
-    counter: 14
-    note: |
-      14 total. **Get at least bronze in every trial** or the hidden 15th trial won't show up.
-
   - id: adamantium-dreams
     name: Adamantium Dreams
     type: bronze
     description: Achieve Adamantium on any Nightmare Trial
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      You only need one trial at Adamantium, and the requirements are lenient. On "The Man" difficulty you can't die.
-
-  - id: repressed-memories
-    name: Repressed Memories
-    type: gold
-    description: Unlock the hidden memory in Nightmare Trials
-    phase: p2
-    missable: false
-    dlc: false
-    requires: [pathways-of-the-mind, one-more-story]
-    steps:
-      - id: s1
-        text: Bronze or better in all 14 Nightmare Trials
-      - id: s2
-        text: Finish the story to spawn in the Nightmare Cabin
-      - id: s3
-        text: Bronze or better in the hidden "Best There Is" trial (bottom right figurine)
-      - id: s4
-        text: Go outside the cabin and follow the scent trail
-    note: |
-      This unlocks a hidden epilogue cutscene too.
-
   - id: spiral-cut
     name: Spiral Cut
     type: bronze
     description: Kill 75 enemies with Tornado Spin
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    counter: 75
-    note: |
-      Unlocks in the Prologue. **The killing blow has to be the spin.** Use it often and it pops around the halfway point.
-
   - id: blindsided
     name: Blindsided
     type: bronze
     description: Stealth kill 10 enemies blinded by Jean
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    counter: 10
-    note: |
-      Jean's blind unlocks near the end of Mission: We Were Wrong. The best farm is the forest groups at the start of Mission: Hell Followed With Him: blind them, stealth-kill, then restart the checkpoint.
-
   - id: harmers-market
-    name: "Harmer's Market"
+    name: Harmer's Market
     type: bronze
     description: Destroy all vendor stalls during the Sabretooth boss fight
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Mission: Red Right Hand (Madripoor). **Slash every stall in the market at the start of the fight.**
-
   - id: shish-kebab
     name: Shish Kebab
     type: bronze
     description: Impale an enemy on an environmental hazard
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Kick an enemy into something sharp. The first chance is the forklift right after the long zipline in Mission: The One That Got Away.
-
   - id: greased
     name: Greased
     type: bronze
-    description: "Read Callisto's journal in her Vancouver garage"
-    phase: p1
+    description: Read Callisto's journal in her Vancouver garage
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Mission: The One That Got Away. At the end of the industrial park, break the "Do not enter" panels and read the diary on the table to your right.
-
   - id: recycled
     name: Recycled
     type: bronze
     description: '"Defeat" a Reaver using molten metal'
-    phase: p1
     missable: false
     dlc: false
-    requires: []
-    note: |
-      Mission: Raise Some Hell. After the vent crawl, get into combat and kick a Reaver (blue blades or shields) into the open molten metal vat at the back of the room.
 ---
 
-Fresh start: nothing earned yet, so this is a single clean run. Play on "The
-Man" with the collectibles shader on and the PowerPyx collectible guide open,
-grabbing all 102 collectibles and the mission-specific trophies as I go. After
-the credits I clear the hidden "Best There Is" trial for Repressed Memories.
-Then I replay missions from the Nightmare Cabin bed for whatever counters are
-left, probably Level 36 and Helix Claw kills.
+Mid-run pickup: the story is done and 33 of 42 are earned. This run is pure
+cleanup: 14 mission replays in order, 23 crates, 13 whisky bottles and the
+last Nightmare Door (Bad Blood). Helix Claws, level, adaptation and suits ride
+along. Finish in the Nightmare Cabin with Bronze on every trial, the hidden
+"Best There Is" trial, and the walk outside for Repressed Memories.
