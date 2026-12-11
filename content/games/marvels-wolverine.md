@@ -49,28 +49,64 @@ trophies:
     steps:
       - id: s1
         text: "Knock Knock (1 of 2 missing). Crate A: in the power station right after the laser turret vehicle, behind the counter. Crate B: after the server room reavers, climb up; through the vent grate straight ahead."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-knock-knock-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=eWlCuhMH1iY" }
       - id: s2
         text: "One Last Mission (2 of 3 missing). Crate A: at the start, through the doorway behind the bar. Crate B: Track down Jean, past the up-stairs, take the stairs on the left going down. Crate C: after the rooftop chase and Hand ninja fight, down the pier on the left, at the end."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-one-last-mission-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=tOvMsGle3FA" }
       - id: s3
         text: "Get Angry (3 of 5 missing). A: alley to the right of the arcade. B: Sleepy Kiss bar elevator down, look right at the bottom. C: after breaking the first 3 incense burners, exit; short corridor on the right, hidden behind other crates. D: after the cave cutscene, swing the poles, turn around at the top, far end. E: after the elevator, right side of the storage room."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-get-angry-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=XX8VYO3wu6o" }
       - id: s4
         text: "Bad Blood (3 of 4 missing). A: rope lift up, zipline, next building behind breakable boxes. B: after meeting Jean, top of the scaffolding. C: next building, go left (Jean over a blue lift) or drop right. D: ride the lift Jean moves, turn around and drop to the other building, right, through a doorway. Penthouse code 1924."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-bad-blood-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=6tuX65nruZA" }
       - id: s5
         text: "In the Shadows (4 of 7 missing). 1: arcade, turn around, stairs down. 2: third rooftop detector, face it, go left to the next roof. 3: roof above the whisky bottle, jump the ramp, right corner. 4: climb the big pipe, zipline, next to the 4th detector. 5: noodle truck drop-off at the construction site, go left around the corner by the digger. 6: after the Chosen, secret door, corridor, turn left, corner. 7: after the Fist fight, ride the zipline and jump off halfway; crate on your left."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-in-the-shadows-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=T4m3NgOPLdc" }
       - id: s6
         text: "Death Comes to Death (1 of 3 missing). A: very start, before jumping down, go left behind metal vents. B: pipe room after the security check, go right and under a pipe. C: after following drag marks, right of an elevator."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-death-comes-to-death-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=WyYhS92T054" }
       - id: s7
         text: "We Were Wrong (3 of 5 missing). 1: start, follow drag marks to the Alchemax truck, behind it in boxes. 2: Saturn room, climb where the archers were. 3: past the whisky, after the fight and the overturned car, go left to the road's end, look right. 4: through the broken wall into the container yard, behind the truck on the left. 5: after the big warehouse fight, tear the gate, downstairs, turn left."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-we-were-wrong-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=_Jsba5U4GV0" }
       - id: s8
         text: "Hell Followed With Him (1 of 4 missing). A: start, past Jean at the weapon rack, left around the corner. B: back right stairs up to the training area, left corner. C: forest fight area, stay right and push up. D: right after opening the huge shrine doors, immediately left."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-hell-followed-with-him-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=WXOZe3JmmmA" }
       - id: s9
         text: "Sinister Tidings (0 of 1). Interact with the bathroom sink, crate is in Shiro's hidden room upstairs."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-sinister-tidings-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=ShbN_7naqwQ" }
       - id: s10
         text: "Way Down Low (1 of 4 missing). A: truck at the first checkpoint after freeing civilians. B: civilian truck at the next checkpoint. C: backtrack, side road to its end, checkpoint truck. D: past the first whisky near the radio tower, rooftop with satellite dishes on the right."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-way-down-low-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=Tu6iqbGDbWE" }
       - id: s11
         text: "Roll The Dice (0 of 1). After the casino backroom reavers, before the service elevator, look right."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-roll-the-dice-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=x8oJHL8rC3M" }
       - id: s12
         text: "Field Test (0 of 2). A: after freeing civilians, follow the street to a red car, turn left. B: after the turret vehicle and the lone sentinel, left side of the area near market stalls."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-field-test-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=bWQX_EsgCSo" }
 
   - id: full-barrel
     name: Full Barrel
@@ -85,30 +121,69 @@ trophies:
     steps:
       - id: s1
         text: "Raise Some Hell: Cold Lake. Exit the Nightmare Door, go forward and left, smash the yellow door in the corner."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-raise-some-hell-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=AeMqJHuYPXg" }
       - id: s2
         text: "Knock Knock: Tenth Man. After Victor pulls you out of the rubble, follow the scent into the building right next to you."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-knock-knock-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=eWlCuhMH1iY" }
       - id: s3
         text: "Mutant Detected: Fist of Legend. Past the Nightmare Door, next room, left corner by the locked door. Break the crate in front of the panel, code 5413, crawl the vent, bottle on the table."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-mutant-detected-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=Y2em9I9yheQ" }
       - id: s4
         text: "One Last Mission: The Old Man. Right after talking to Victor at the start, turn around and grab the bottle Logan set down."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-one-last-mission-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=tOvMsGle3FA" }
       - id: s5
         text: "Bad Blood: Fatal Attractions. After crate C, turn around and follow the scent, climb the wall."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-bad-blood-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=6tuX65nruZA" }
       - id: s6
         text: "In the Shadows: Best There Is. Back on the 3rd detector roof, swing the pole ahead, bottle on the roof below."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-in-the-shadows-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=T4m3NgOPLdc" }
       - id: s7
         text: "In the Shadows: Berserker Brew. Hand hideout, red-lit room in the back left where you talk to the three Chosen, on a table."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-in-the-shadows-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=T4m3NgOPLdc" }
       - id: s8
         text: "We Were Wrong: Revolto. Outside, follow footprints to the split path; behind the truck on the left."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-we-were-wrong-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=_Jsba5U4GV0" }
       - id: s9
         text: "Hell Followed With Him: The Itsu Single Malt. After Jean holds the two rocks for your climb, drop down from the small hut."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-hell-followed-with-him-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=WXOZe3JmmmA" }
       - id: s10
         text: "Way Down Low: Wild Canadian Whisky. After the reaver key section, hook up the building, turn left, follow the short path."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-way-down-low-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=Tu6iqbGDbWE" }
       - id: s11
         text: "Way Down Low: Little Uncle. Right after the Nightmare Door, jump down to the building below."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-way-down-low-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=Tu6iqbGDbWE" }
       - id: s12
         text: "Roll The Dice: Blood and Bourbon. In the casino, 2nd floor bar, talk to the bartender."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-roll-the-dice-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=x8oJHL8rC3M" }
       - id: s13
         text: "Field Test: Captain Terror. Leave the warehouse after the 3rd fight (sentinel group); straight ahead."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-field-test-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=bWQX_EsgCSo" }
 
   - id: pathways-of-the-mind
     name: Pathways of the Mind
@@ -123,6 +198,9 @@ trophies:
     steps:
       - id: s1
         text: "Bad Blood: Shinjuku Shuffle. After the street fight you land back on the street; follow the roots in front of you up the building. Play the trial to at least Bronze while you're in it."
+        links:
+          - { label: "Guide", url: "https://www.powerpyx.com/marvels-wolverine-bad-blood-collectible-locations/" }
+          - { label: "Video", url: "https://www.youtube.com/watch?v=6tuX65nruZA" }
 
   # Step ids s1/s3/s4 keep the meanings they had in the first version of
   # this guide (s2 was "finish the story", now done and dropped).
